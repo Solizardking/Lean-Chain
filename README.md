@@ -15,6 +15,10 @@ node src/demo.cjs
 
 The demo uses synthetic evidence, not actual theorem results. The policy selects proof search, differential testing or counterexample search, records a bounded reward and uses the accumulated history for the next decision. The journal is hash-linked and replayable, not an authenticated ledger.
 
+## Lean SVM integration
+
+[Compiler integration](integration/lean-svm/README.md) pins Anatoly Yakovenko's upstream Lean SVM, the Solana Clawd fork and Lean Solana Kit, with separate compatibility boundaries and contribution history. The Lake import probe is not yet built. No live SVM execution is claimed.
+
 ## Roadmap
 
 See [architecture](docs/ARCHITECTURE.md). Future Lean 4 state-transition proofs, SVM integration, independent verifier/prover, Block-0 Guard and token adapters are not implemented. Clawd Chain remains a separate test network.
