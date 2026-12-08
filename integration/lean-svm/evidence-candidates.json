@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "baselineCompilerUnchanged": "7373f1e3f48ee29361e784721ef6b7f465888397",
+  "components": [
+    {
+      "id": "lean-svm-pq",
+      "repository": "https://github.com/Solizardking/lean-svm",
+      "revision": "cfa7ec14906b7ced3ad022f05ec13127862e9703",
+      "review": "https://github.com/aeyakovenko/lean-svm/pull/37",
+      "status": "candidate",
+      "evidence": "merge tree checked; fresh build/certification pending"
+    },
+    {
+      "id": "lean-solana-kit-programs",
+      "repository": "https://github.com/Solizardking/lean-solana-kit",
+      "revision": "4079f0c184ff219b621ecccc832e0c5080eb9334",
+      "compilerRevision": "0b534f9df7dbb53c39579a1c89f827b26ae20e42",
+      "paths": [
+        "programs/airdrop",
+        "programs/ptoken"
+      ],
+      "status": "source-present",
+      "evidence": "existing pinned program sources and proof files; fresh builds pending"
+    },
+    {
+      "id": "pq-registry",
+      "repository": "https://github.com/Solizardking/solana-os-pq",
+      "revision": "262e9e1a59c516f047ec8117d66fec5d19839f52",
+      "review": "https://github.com/Solizardking/solana-os-pq/pull/2",
+      "serializationBlob": "50faaf18fc0a4247fb4f42ba54af3d445be872fd",
+      "status": "candidate",
+      "evidence": "supplied patch target matches Git blob; kernel, conformance, axiom audit pending",
+      "remaining": [
+        "decode_encode",
+        "encode_decode",
+        "unpack_pack",
+        "step_preserves_deposit_backed"
+      ]
+    }
+  ],
+  "promotion": "Require independent logs, exact source and toolchain pins, axiom checks, and binary binding for artifact-level claims. No deployment or signing authority."
+}

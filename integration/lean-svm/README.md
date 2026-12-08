@@ -19,3 +19,7 @@ The pinned Solana Clawd kit fork depends on an older compiler revision recorded 
 Use CPI alias handling, Keccak parity and later Falcon conformance as fixed research targets. The existing research policy selects experiment categories; do not feed a synthetic score or self-reported successful proof into a trusted verifier. Evidence must be checked independently. No automatic code merge, on-chain upgrade, private audit disclosure or token payment.
 
 The local LeanChain ledger is not yet an SVM runtime. This integration establishes a toolchain dependency only; Block-0, SPL/p-token and Token-2022 execution remain future work.
+
+## Program and PQ candidates
+
+See [candidate evidence and verification gates](EVIDENCE.md). These are independent source pins, not baseline dependency upgrades or verified release artifacts.
