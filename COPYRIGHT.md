@@ -1,12 +1,12 @@
 LeanChain by Solana Clawd
 
-Copyright © 2026 [Solana Clawd].
+Copyright © 2026 Solana Clawd.
 
 LeanChain is an open-source formal verification and blockchain infrastructure project developed by Solana Clawd.
 
 Original LeanChain components are distributed under the Apache License, Version 2.0, unless otherwise specified.
 
-We welcome community contributions. Contributions accepted into designated project repositories are subject to our Contributor Assignment Agreement.
+We welcome community contributions. Contributor assignment terms require separate legal review and execution.
 
 Third-party software remains subject to its respective copyright and licensing terms.
 
