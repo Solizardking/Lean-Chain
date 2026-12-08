@@ -24,3 +24,7 @@ The demo uses synthetic evidence, not actual theorem results. The policy selects
 See [architecture](docs/ARCHITECTURE.md). Future Lean 4 state-transition proofs, SVM integration, independent verifier/prover, Block-0 Guard, LeanChain Molt and token adapters are not implemented. Clawd Chain remains a separate test network.
 
 Apache-2.0; see [LICENSE](LICENSE) and [COPYRIGHT.md](COPYRIGHT.md). Contributor assignment terms require separate legal review and execution; no transfer of upstream copyright is implied.
+
+## Future noncommercial releases
+
+See the [noncommercial release policy](docs/licensing/NONCOMMERCIAL-POLICY.md) for the maintainer's prospective direction. The current Apache-2.0 license and upstream permissions remain unchanged; no new restricted license is in effect.
