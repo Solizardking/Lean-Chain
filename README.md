@@ -19,6 +19,10 @@ The demo uses synthetic evidence, not actual theorem results. The policy selects
 
 [Compiler integration](integration/lean-svm/README.md) pins Anatoly Yakovenko's upstream Lean SVM, the Solana Clawd fork and Lean Solana Kit, with separate compatibility boundaries and contribution history. The Lake import probe is not yet built. No live SVM execution is claimed.
 
+## Build the backend chain
+
+See the [backend build guide](docs/BACKEND-BUILD.md) for local signed-ledger tests, private prototype instructions, formal verification gates and the separate Railway backend plan.
+
 ## Roadmap
 
 See [architecture](docs/ARCHITECTURE.md). Future Lean 4 state-transition proofs, SVM integration, independent verifier/prover, Block-0 Guard, LeanChain Molt and token adapters are not implemented. Clawd Chain remains a separate test network.
