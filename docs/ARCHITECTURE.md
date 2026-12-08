@@ -16,3 +16,5 @@ Future runner: observe failure -> propose bounded candidate in isolated workspac
 6. Anchor experiment receipts to the eventual chain only after authenticated evidence validation.
 
 Keep research rewards outside consensus, token economics and execution rules. Policy changes require reviewed releases. Clawd Chain remains unchanged.
+
+SVM foundation: lean-svm, pinned at or after the CPI account-resolution fix — see docs/SVM-FOUNDATION.md.
