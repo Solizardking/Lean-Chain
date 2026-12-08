@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "upstream": {
+    "url": "https://github.com/aeyakovenko/lean-svm",
+    "revision": "7373f1e3f48ee29361e784721ef6b7f465888397",
+    "license": "Apache-2.0"
+  },
+  "fork": {
+    "url": "https://github.com/Solizardking/lean-svm",
+    "revision": "d1a0bb61e6bb3939d0a8713cf01fa96dbb3a84a9"
+  },
+  "kit": {
+    "url": "https://github.com/Solizardking/lean-solana-kit",
+    "revision": "4079f0c184ff219b621ecccc832e0c5080eb9334",
+    "compilerRevision": "0b534f9df7dbb53c39579a1c89f827b26ae20e42",
+    "license": "Apache-2.0"
+  },
+  "contributions": [
+    {
+      "pr": 29,
+      "head": "34d0e5bb458aab728413e5e2bb86296fb5dea3ad",
+      "status": "closed; corresponding upstream implementation present",
+      "upstream": "d27a8bfacfc44fbea9cdfab2d3d5dbf17523763a"
+    },
+    {
+      "pr": 42,
+      "head": "fd59c83b24c8b37ad19822e9a92546fd755ff725",
+      "status": "closed; corresponding upstream implementation present",
+      "upstream": "ab6783ce437948204bc61c3cae90254e8a6701f1"
+    },
+    {
+      "pr": 37,
+      "head": "9fbb3962d791a9edfedc7861c4e2d07111b52bf6",
+      "status": "open; not integrated"
+    }
+  ]
+}

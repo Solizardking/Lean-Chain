@@ -1,0 +1,11 @@
+name = "leanchain-svm-integration"
+version = "0.1.0"
+defaultTargets = ["LeanChainSVM"]
+
+[[require]]
+name = "lean-svm"
+git = "https://github.com/aeyakovenko/lean-svm"
+rev = "7373f1e3f48ee29361e784721ef6b7f465888397"
+
+[[lean_lib]]
+name = "LeanChainSVM"
