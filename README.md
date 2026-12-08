@@ -21,6 +21,6 @@ The demo uses synthetic evidence, not actual theorem results. The policy selects
 
 ## Roadmap
 
-See [architecture](docs/ARCHITECTURE.md). Future Lean 4 state-transition proofs, SVM integration, independent verifier/prover, Block-0 Guard and token adapters are not implemented. Clawd Chain remains a separate test network.
+See [architecture](docs/ARCHITECTURE.md). Future Lean 4 state-transition proofs, SVM integration, independent verifier/prover, Block-0 Guard, LeanChain Molt and token adapters are not implemented. Clawd Chain remains a separate test network.
 
 Apache-2.0; see [LICENSE](LICENSE) and [COPYRIGHT.md](COPYRIGHT.md). Contributor assignment terms require separate legal review and execution; no transfer of upstream copyright is implied.

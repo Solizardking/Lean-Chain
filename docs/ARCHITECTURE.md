@@ -14,6 +14,7 @@ Future runner: observe failure -> propose bounded candidate in isolated workspac
 4. Add authenticated block production, networking, consensus and fault tests before public testnet.
 5. Add Block-0 Guard settlement and token adapters only after conservation, CPI and deployment verification gates.
 6. Anchor experiment receipts to the eventual chain only after authenticated evidence validation.
+7. Explore post-quantum cryptography under LeanChain Molt.
 
 Keep research rewards outside consensus, token economics and execution rules. Policy changes require reviewed releases. Clawd Chain remains unchanged.
 
