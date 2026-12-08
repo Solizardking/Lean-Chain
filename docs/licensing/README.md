@@ -1,5 +1,7 @@
 # LeanChain licensing and contributor rewards — review only
 
+**New direction:** [Noncommercial release policy](NONCOMMERCIAL-POLICY.md). The earlier BSL, commercial licensing and paid-rewards proposals are historical; do not activate them without a separate decision. Existing Apache-2.0 grants remain unchanged.
+
 The three supplied documents in [drafts/](drafts/) are an archival review package, not operative licensing terms or a live bounty offer. The package README's audit and staging statements describe the supplied snapshot and are not a current repository inventory. The original three supplied documents are preserved. Additional draft agreement and policy snapshots are synchronized from Clawd Chain PR #21; see [cross-repository record](CLAWD-CHAIN-PR21.md).
 
 - [Contributor rewards draft](drafts/CONTRIBUTOR-REWARDS.md)
