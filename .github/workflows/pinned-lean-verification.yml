@@ -1,0 +1,106 @@
+name: Pinned Lean verification
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/pinned-lean-verification.yml'
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Solizardking/solana-os-pq
+          ref: 649673eef4882b1c7207639f93fae3d935f0207a
+          persist-credentials: false
+      - name: Install Lean toolchain
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel, conformance, axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source.txt
+          (cd formal && lean --version) > evidence/toolchain.txt
+          bash formal/check-new-proofs.sh 2>&1 | tee evidence/registry.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registry-evidence
+          path: evidence/
+  kit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - program: airdrop
+            module: Airdrop
+          - program: ptoken
+            module: PToken
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Solizardking/lean-solana-kit
+          ref: 4079f0c184ff219b621ecccc832e0c5080eb9334
+          persist-credentials: false
+      - name: Install Lean toolchain
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build pinned program and bytecode proofs
+        shell: bash
+        env:
+          PROGRAM: ${{ matrix.program }}
+          MODULE: ${{ matrix.module }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source.txt
+          cp lake-manifest.json evidence/kit-lake-manifest.json
+          cd "programs/$PROGRAM"
+          cp lake-manifest.json ../../evidence/program-lake-manifest.json
+          lean --version > ../../evidence/toolchain.txt
+          lake build "$MODULE" "SolanaOS.${MODULE}Spec" "SolanaOS.${MODULE}NZ" 2>&1 | tee ../../evidence/source-build.log
+          lake build Proof 2>&1 | tee ../../evidence/bytecode-build.log
+          find Proof -type f -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > ../../evidence/proof-source-hashes.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kit-${{ matrix.program }}-evidence
+          path: evidence/
+  verifiers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Solizardking/lean-svm
+          ref: cfa7ec14906b7ced3ad022f05ec13127862e9703
+          persist-credentials: false
+      - name: Install Lean toolchain
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and certify verifier programs, run parity tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source.txt
+          lean --version > evidence/toolchain.txt
+          cargo --version >> evidence/toolchain.txt
+          bash scripts/build-and-test.sh 2>&1 | tee evidence/build-and-test.log
+          sha256sum build/falcon512_verify.so build/fndsa512_verify.so > evidence/elf-sha256.txt
+          cp build/falcon512_verify.so build/fndsa512_verify.so evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verifier-evidence
+          path: evidence/
