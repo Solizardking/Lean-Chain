@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - name: Require hardware virtualization
         run: test -c /dev/kvm || { echo "::error::Runner has no /dev/kvm"; exit 1; }
-      - name: Prepare pinned Smol binary and private replay image
+      - name: Prepare pinned Smol binary and local replay archive
         shell: bash
         run: |
           set -euo pipefail
@@ -40,20 +40,20 @@ jobs:
           ENV PATH="/opt/lean/bin:${PATH}"
           ENV LEAN_BIN=/opt/lean/bin/lean
           DOCKER
-          docker run -d --name lean-replay-registry -p 127.0.0.1:5000:5000 registry:2@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
-          docker build -t localhost:5000/lean-replay:pilot "$work/image"
-          docker push localhost:5000/lean-replay:pilot
-          docker inspect --format '{{index .RepoDigests 0}}' localhost:5000/lean-replay:pilot > evidence/image.txt
+          docker build -t lean-replay:pilot "$work/image"
+          docker image save -o "$work/replay.tar" lean-replay:pilot
+          sha256sum "$work/replay.tar" | cut -d' ' -f1 > evidence/image.txt
       - name: Boot network-off guest and compare receipt
         shell: bash
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/smol"
-          # Seed image from the runner's loopback registry. Guest networking is
-          # not enabled by the launcher. No GitHub credential enters the guest.
-          sudo env PATH="$work/bin:/usr/bin:/bin" SMOL_REPLAY_IMAGE="$(cat evidence/image.txt)" \
+          # Smol imports this Docker archive on the host before boot.
+          sudo env PATH="$work/bin:/usr/bin:/bin" SMOL_REPLAY_ARCHIVE="$work/replay.tar" \
+            SMOL_REPLAY_ARCHIVE_SHA256="$(cat evidence/image.txt)" \
             bash pilots/receipt-v0/smol-replay.sh "$RUNNER_TEMP/guest-replay" 2>&1 | tee evidence/guest.log
           sudo cp "$RUNNER_TEMP/guest-replay/"{replay-bundle.json,policy-checkpoint.json} evidence/
+          if grep -qi 'pulling in the guest' evidence/guest.log; then exit 1; fi
           echo 'e7971121f41e0f603eed75a0c65dbe9dd50e17024b86d81203fbf89d23d264dc  evidence/replay-bundle.json' | sha256sum --check - | tee evidence/hash-check.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
