@@ -1,0 +1,63 @@
+name: Smol LeanChain replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/smol-replay.yml'
+      - 'pilots/receipt-v0/**'
+      - 'formal/Ledger.lean'
+      - 'src/learning.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Require hardware virtualization
+        run: test -c /dev/kvm || { echo "::error::Runner has no /dev/kvm"; exit 1; }
+      - name: Prepare pinned Smol binary and private replay image
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/smol"
+          mkdir -p "$work/bin" "$work/image" evidence
+          curl -fsSL --retry 2 -o "$work/smol.tgz" https://github.com/smol-machines/smolvm/releases/download/v1.40.14/smolvm-1.40.14-linux-x86_64.tar.gz
+          echo "01809ff86c722bf92d5403e11e9ea1925cc92d023cb81b4f40ce9c932808ed9e  $work/smol.tgz" | sha256sum --check -
+          tar -xzf "$work/smol.tgz" -C "$work/bin" --strip-components=1
+          curl -fsSL --retry 2 -o "$work/image/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $work/image/lean.tar.zst" | sha256sum --check -
+          mkdir -p "$work/image/lean"
+          tar --zstd -xf "$work/image/lean.tar.zst" -C "$work/image/lean" --strip-components=1
+          rm "$work/image/lean.tar.zst"
+          cat > "$work/image/Dockerfile" <<'DOCKER'
+          FROM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+          COPY lean /opt/lean
+          ENV PATH="/opt/lean/bin:${PATH}"
+          ENV LEAN_BIN=/opt/lean/bin/lean
+          DOCKER
+          docker run -d --name lean-replay-registry -p 127.0.0.1:5000:5000 registry:2@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
+          docker build -t localhost:5000/lean-replay:pilot "$work/image"
+          docker push localhost:5000/lean-replay:pilot
+          docker inspect --format '{{index .RepoDigests 0}}' localhost:5000/lean-replay:pilot > evidence/image.txt
+      - name: Boot network-off guest and compare receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/smol"
+          # Seed image from the runner's loopback registry. Guest networking is
+          # not enabled by the launcher. No GitHub credential enters the guest.
+          sudo env PATH="$work/bin:/usr/bin:/bin" SMOL_REPLAY_IMAGE="$(cat evidence/image.txt)" \
+            bash pilots/receipt-v0/smol-replay.sh "$RUNNER_TEMP/guest-replay" 2>&1 | tee evidence/guest.log
+          sudo cp "$RUNNER_TEMP/guest-replay/"{replay-bundle.json,policy-checkpoint.json} evidence/
+          echo 'e7971121f41e0f603eed75a0c65dbe9dd50e17024b86d81203fbf89d23d264dc  evidence/replay-bundle.json' | sha256sum --check - | tee evidence/hash-check.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: smol-replay-evidence
+          path: evidence/
+          if-no-files-found: ignore
