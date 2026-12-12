@@ -39,4 +39,6 @@ No public transaction submission, real funds, mint, automated payouts or self-up
 Keep the current public website at https://lean.clawdchain.trade. After the [noncommercial release gate](licensing/NONCOMMERCIAL-POLICY.md) is satisfied, create a new private backend service in the dedicated LeanChain project, using a private source repository, isolated persistent volume and single writer. First verify the prototype, then add authenticated private networking, health checks, resource limits, backups and replay/restore drills. Do not expose the local prototype directly; it binds loopback intentionally. Public UI should receive only sanitized read-only status through an explicitly reviewed gateway. Run separate prover workers with no validator or treasury keys. The existing website and Clawd Chain are unaffected.
 
 ## Status
+See [the ecosystem snapshot](ECOSYSTEM-STATUS.md) for later model milestones, including address-keyed and translated batch correspondence. These do not change the deployment status below.
+
 Previously published PR #2 ledger source restored; private prototype tested locally with 11 passing Node tests. No Lean kernel check, actual network consensus, SVM execution or Railway backend deployment claimed. Domain and service status must be checked separately. Research units have no monetary value.
